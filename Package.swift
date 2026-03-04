@@ -17,17 +17,13 @@ let package = Package(
       name: "nanopb",
       path: ".",
       sources: [
-        "pb.h",
-        "pb_common.h",
-        "pb_common.c",
-        "pb_decode.h",
-        "pb_decode.c",
-        "pb_encode.h",
-        "pb_encode.c"
+        "src",
+        "include/nanopb"
       ],
       resources: [.process("spm_resources/PrivacyInfo.xcprivacy")],
-      publicHeadersPath: "spm_headers",
+      publicHeadersPath: "include",
       cSettings: [
+        .headerSearchPath("include/nanopb"),
         .define("PB_FIELD_32BIT", to: "1"),
         .define("PB_NO_PACKED_STRUCTS", to: "1"),
         .define("PB_ENABLE_MALLOC", to: "1"),
